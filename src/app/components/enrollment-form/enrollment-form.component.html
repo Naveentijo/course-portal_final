@@ -1,0 +1,113 @@
+<div class="enrollment-container">
+    <mat-card class="enrollment-card">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>person_add</mat-icon>
+                Course Enrollment
+            </mat-card-title>
+            <mat-card-subtitle *ngIf="course">{{ course.title }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="course-summary" *ngIf="course">
+                <div class="summary-item">
+                    <strong>Category:</strong> {{ course.category }}
+                </div>
+                <div class="summary-item">
+                    <strong>Duration:</strong> {{ course.duration }} weeks
+                </div>
+                <div class="summary-item">
+                    <strong>Fee:</strong> {{ course.fee | currency }}
+                </div>
+            </div>
+
+            <form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()" class="enrollment-form">
+                <h3>Student Information</h3>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput formControlName="studentName" placeholder="Enter your full name" required>
+                    <mat-icon matPrefix>person</mat-icon>
+                    <mat-error *ngIf="enrollmentForm.get('studentName')?.invalid">
+                        {{ getErrorMessage('studentName') }}
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email Address</mat-label>
+                    <input matInput type="email" formControlName="studentEmail" placeholder="Enter your email" required>
+                    <mat-icon matPrefix>email</mat-icon>
+                    <mat-error *ngIf="enrollmentForm.get('studentEmail')?.invalid">
+                        {{ getErrorMessage('studentEmail') }}
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Phone Number</mat-label>
+                    <input matInput formControlName="studentPhone" placeholder="Enter 10-digit phone number"
+                        maxlength="10" required>
+                    <mat-icon matPrefix>phone</mat-icon>
+                    <mat-hint>Enter 10-digit phone number without spaces or dashes</mat-hint>
+                    <mat-error *ngIf="enrollmentForm.get('studentPhone')?.invalid">
+                        {{ getErrorMessage('studentPhone') }}
+                    </mat-error>
+                </mat-form-field>
+
+                <div class="terms-section">
+                    <label>
+                        <input type="checkbox" formControlName="agreeToTerms">
+                        I agree to the terms and conditions and enrollment policies
+                    </label>
+                    <mat-error
+                        *ngIf="enrollmentForm.get('agreeToTerms')?.invalid && enrollmentForm.get('agreeToTerms')?.touched">
+                        You must agree to the terms and conditions
+                    </mat-error>
+                </div>
+
+                <div class="form-actions">
+                    <button mat-button type="button" (click)="cancel()">
+                        Cancel
+                    </button>
+                    <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+                        <mat-icon *ngIf="!loading">check_circle</mat-icon>
+                        <mat-icon *ngIf="loading" class="spinner">refresh</mat-icon>
+                        {{ loading ? 'Enrolling...' : 'Complete Enrollment' }}
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>info</mat-icon>
+                Enrollment Information
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <ul class="info-list">
+                <li>
+                    <mat-icon>check</mat-icon>
+                    <span>Instant access to course materials upon enrollment</span>
+                </li>
+                <li>
+                    <mat-icon>check</mat-icon>
+                    <span>Lifetime access to enrolled courses</span>
+                </li>
+                <li>
+                    <mat-icon>check</mat-icon>
+                    <span>Certificate of completion</span>
+                </li>
+                <li>
+                    <mat-icon>check</mat-icon>
+                    <span>Direct instructor support</span>
+                </li>
+                <li>
+                    <mat-icon>check</mat-icon>
+                    <span>Access to course community</span>
+                </li>
+            </ul>
+        </mat-card-content>
+    </mat-card>
+</div>

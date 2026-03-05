@@ -1,0 +1,635 @@
+{
+  "courses": [
+    {
+      "id": "1",
+      "title": "Full Stack Web Development with MEAN Stack",
+      "description": "Learn to build modern web applications using MongoDB, Express, Angular, and Node.js. Master full-stack development from scratch.",
+      "category": "Web Development",
+      "duration": 12,
+      "fee": 499,
+      "instructorId": 1,
+      "startDate": "2026-03-15",
+      "endDate": "2026-06-07",
+      "featured": true,
+      "level": "Intermediate",
+      "enrollmentCount": 45,
+      "maxStudents": 50,
+      "thumbnail": "mean-stack.jpg",
+      "tags": [
+        "JavaScript",
+        "MongoDB",
+        "Angular",
+        "Node.js"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "Introduction to MEAN Stack",
+          "duration": 4,
+          "description": "Overview of the MEAN stack architecture and setup",
+          "topics": [
+            "Stack Overview",
+            "Environment Setup",
+            "Basic Concepts"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "MongoDB & Database Design",
+          "duration": 8,
+          "description": "NoSQL databases and MongoDB fundamentals",
+          "topics": [
+            "MongoDB Basics",
+            "Schema Design",
+            "CRUD Operations"
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Express & RESTful APIs",
+          "duration": 10,
+          "description": "Building backend services with Express.js",
+          "topics": [
+            "REST APIs",
+            "Middleware",
+            "Authentication"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Machine Learning Fundamentals",
+      "description": "Comprehensive introduction to machine learning algorithms, data preprocessing, and model evaluation using Python.",
+      "category": "Data Science",
+      "duration": 10,
+      "fee": 599,
+      "instructorId": 2,
+      "startDate": "2026-03-20",
+      "featured": true,
+      "level": "Beginner",
+      "enrollmentCount": 38,
+      "maxStudents": 60,
+      "tags": [
+        "Python",
+        "ML",
+        "scikit-learn",
+        "Data Science"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "Introduction to Machine Learning",
+          "duration": 6,
+          "description": "ML concepts and Python fundamentals",
+          "topics": [
+            "ML Overview",
+            "Python Basics",
+            "NumPy & Pandas"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Supervised Learning",
+          "duration": 12,
+          "description": "Classification and regression algorithms",
+          "topics": [
+            "Linear Regression",
+            "Decision Trees",
+            "SVM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "React & Redux Masterclass",
+      "description": "Master React.js and state management with Redux. Build modern, scalable web applications with best practices.",
+      "category": "Web Development",
+      "duration": 8,
+      "fee": 399,
+      "instructorId": 1,
+      "startDate": "2026-04-01",
+      "featured": false,
+      "level": "Intermediate",
+      "enrollmentCount": 52,
+      "maxStudents": 55,
+      "tags": [
+        "React",
+        "Redux",
+        "JavaScript",
+        "Frontend"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "React Fundamentals",
+          "duration": 10,
+          "description": "Core React concepts and hooks",
+          "topics": [
+            "Components",
+            "JSX",
+            "Hooks",
+            "State Management"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Cloud Computing with AWS",
+      "description": "Learn Amazon Web Services from basics to advanced. Deploy and manage scalable cloud infrastructure.",
+      "category": "Cloud Computing",
+      "duration": 14,
+      "fee": 699,
+      "instructorId": 3,
+      "startDate": "2026-03-25",
+      "featured": true,
+      "level": "Advanced",
+      "enrollmentCount": 30,
+      "maxStudents": 40,
+      "tags": [
+        "AWS",
+        "Cloud",
+        "DevOps",
+        "Infrastructure"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "AWS Fundamentals",
+          "duration": 8,
+          "description": "Introduction to AWS services",
+          "topics": [
+            "EC2",
+            "S3",
+            "IAM",
+            "VPC"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Advanced AWS Services",
+          "duration": 12,
+          "description": "Lambda, RDS, and serverless architecture",
+          "topics": [
+            "Lambda",
+            "RDS",
+            "DynamoDB",
+            "API Gateway"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Mobile App Development with Flutter",
+      "description": "Build beautiful cross-platform mobile applications using Flutter and Dart programming language.",
+      "category": "Mobile Development",
+      "duration": 10,
+      "fee": 549,
+      "instructorId": 4,
+      "startDate": "2026-04-05",
+      "featured": false,
+      "level": "Beginner",
+      "enrollmentCount": 42,
+      "maxStudents": 50,
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Mobile",
+        "Cross-platform"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "Flutter Basics",
+          "duration": 6,
+          "description": "Getting started with Flutter",
+          "topics": [
+            "Widgets",
+            "Layouts",
+            "Navigation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Python for Data Analysis",
+      "description": "Master data manipulation and analysis with Python, Pandas, and NumPy. Perfect for aspiring data analysts.",
+      "category": "Data Science",
+      "duration": 6,
+      "fee": 349,
+      "instructorId": 2,
+      "startDate": "2026-03-18",
+      "featured": false,
+      "level": "Beginner",
+      "enrollmentCount": 65,
+      "maxStudents": 70,
+      "tags": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Data Analysis"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "Python Programming Basics",
+          "duration": 4,
+          "description": "Python fundamentals for data analysis",
+          "topics": [
+            "Python Syntax",
+            "Data Types",
+            "Control Flow"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Pandas & NumPy",
+          "duration": 8,
+          "description": "Data manipulation with libraries",
+          "topics": [
+            "DataFrames",
+            "Series",
+            "Array Operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "DevOps Engineering Bootcamp",
+      "description": "Complete DevOps training covering CI/CD, Docker, Kubernetes, and automation tools.",
+      "category": "DevOps",
+      "duration": 16,
+      "fee": 799,
+      "instructorId": 3,
+      "startDate": "2026-04-10",
+      "featured": true,
+      "level": "Advanced",
+      "enrollmentCount": 25,
+      "maxStudents": 35,
+      "tags": [
+        "DevOps",
+        "Docker",
+        "Kubernetes",
+        "CI/CD"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "DevOps Fundamentals",
+          "duration": 6,
+          "description": "Introduction to DevOps culture",
+          "topics": [
+            "DevOps Principles",
+            "Version Control",
+            "Git"
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Containerization",
+          "duration": 10,
+          "description": "Docker and container orchestration",
+          "topics": [
+            "Docker",
+            "Docker Compose",
+            "Container Networks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "UI/UX Design Principles",
+      "description": "Learn user interface and user experience design fundamentals. Create beautiful, user-friendly interfaces.",
+      "category": "Design",
+      "duration": 8,
+      "fee": 449,
+      "instructorId": 5,
+      "startDate": "2026-03-22",
+      "featured": false,
+      "level": "Beginner",
+      "enrollmentCount": 48,
+      "maxStudents": 55,
+      "tags": [
+        "UI",
+        "UX",
+        "Design",
+        "Figma"
+      ],
+      "modules": [
+        {
+          "id": 1,
+          "title": "Design Fundamentals",
+          "duration": 6,
+          "description": "Basic design principles",
+          "topics": [
+            "Color Theory",
+            "Typography",
+            "Layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Cybersecurity Essentials",
+      "description": "Understand cybersecurity threats and defenses. Learn ethical hacking and security best practices.",
+      "category": "Security",
+      "duration": 12,
+      "fee": 649,
+      "instructorId": 6,
+      "startDate": "2026-04-15",
+      "featured": false,
+      "level": "Intermediate",
+      "enrollmentCount": 33,
+      "maxStudents": 45,
+      "tags": [
+        "Security",
+        "Ethical Hacking",
+        "Network Security"
+      ],
+      "modules": []
+    },
+    {
+      "id": "10",
+      "title": "Blockchain Development",
+      "description": "Build decentralized applications with Ethereum and Solidity. Master smart contract development.",
+      "category": "Blockchain",
+      "duration": 14,
+      "fee": 899,
+      "instructorId": 7,
+      "startDate": "2026-05-01",
+      "featured": true,
+      "level": "Advanced",
+      "enrollmentCount": 18,
+      "maxStudents": 30,
+      "tags": [
+        "Blockchain",
+        "Ethereum",
+        "Solidity",
+        "Web3"
+      ],
+      "modules": []
+    },
+    {
+      "id": "11",
+      "title": "SQL & Database Design",
+      "description": "Master SQL queries, database design, and optimization techniques for relational databases.",
+      "category": "Database",
+      "duration": 6,
+      "fee": 299,
+      "instructorId": 8,
+      "startDate": "2026-03-28",
+      "featured": false,
+      "level": "Beginner",
+      "enrollmentCount": 58,
+      "maxStudents": 65,
+      "tags": [
+        "SQL",
+        "Database",
+        "MySQL",
+        "PostgreSQL"
+      ],
+      "modules": []
+    },
+    {
+      "id": "12",
+      "title": "Java Spring Boot Microservices",
+      "description": "Build enterprise-grade microservices architecture using Spring Boot and Spring Cloud.",
+      "category": "Backend Development",
+      "duration": 12,
+      "fee": 599,
+      "instructorId": 9,
+      "startDate": "2026-04-20",
+      "featured": false,
+      "level": "Advanced",
+      "enrollmentCount": 28,
+      "maxStudents": 40,
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Microservices"
+      ],
+      "modules": []
+    },
+    {
+      "id": "13",
+      "title": "Digital Marketing Fundamentals",
+      "description": "Learn SEO, social media marketing, content strategy, and analytics for digital success.",
+      "category": "Marketing",
+      "duration": 8,
+      "fee": 399,
+      "instructorId": 10,
+      "startDate": "2026-03-30",
+      "featured": false,
+      "level": "Beginner",
+      "enrollmentCount": 72,
+      "maxStudents": 80,
+      "tags": [
+        "Marketing",
+        "SEO",
+        "Social Media"
+      ],
+      "modules": []
+    },
+    {
+      "id": "14",
+      "title": "Angular Advanced Patterns",
+      "description": "Deep dive into Angular architecture, performance optimization, and advanced patterns.",
+      "category": "Web Development",
+      "duration": 10,
+      "fee": 549,
+      "instructorId": 1,
+      "startDate": "2026-05-05",
+      "featured": false,
+      "level": "Advanced",
+      "enrollmentCount": 22,
+      "maxStudents": 35,
+      "tags": [
+        "Angular",
+        "TypeScript",
+        "Frontend"
+      ],
+      "modules": []
+    },
+    {
+      "id": "15",
+      "title": "Deep Learning with TensorFlow",
+      "description": "Neural networks, CNNs, RNNs, and deep learning techniques using TensorFlow and Keras.",
+      "category": "Data Science",
+      "duration": 14,
+      "fee": 799,
+      "instructorId": 2,
+      "startDate": "2026-05-10",
+      "featured": true,
+      "level": "Advanced",
+      "enrollmentCount": 20,
+      "maxStudents": 30,
+      "tags": [
+        "Deep Learning",
+        "TensorFlow",
+        "Neural Networks"
+      ],
+      "modules": []
+    }
+  ],
+  "instructors": [
+    {
+      "id": "1",
+      "name": "John Anderson",
+      "email": "john.anderson@courseportal.com",
+      "expertise": [
+        "JavaScript",
+        "Angular",
+        "React",
+        "Node.js"
+      ],
+      "bio": "Full-stack developer with 10+ years of experience in web technologies. Passionate about teaching modern JavaScript frameworks.",
+      "rating": 4.8,
+      "imageUrl": "john-anderson.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Dr. Sarah Mitchell",
+      "email": "sarah.mitchell@courseportal.com",
+      "expertise": [
+        "Python",
+        "Machine Learning",
+        "Data Science",
+        "AI"
+      ],
+      "bio": "PhD in Computer Science with specialization in AI. Former research scientist at tech giants, now dedicated to education.",
+      "rating": 4.9,
+      "imageUrl": "sarah-mitchell.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Michael Chen",
+      "email": "michael.chen@courseportal.com",
+      "expertise": [
+        "AWS",
+        "Azure",
+        "DevOps",
+        "Kubernetes"
+      ],
+      "bio": "Cloud architect and DevOps expert. Certified in multiple cloud platforms with experience in Fortune 500 companies.",
+      "rating": 4.7,
+      "imageUrl": "michael-chen.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Emma Rodriguez",
+      "email": "emma.rodriguez@courseportal.com",
+      "expertise": [
+        "Flutter",
+        "Dart",
+        "iOS",
+        "Android"
+      ],
+      "bio": "Mobile development specialist with apps published globally. Experienced in cross-platform development.",
+      "rating": 4.6,
+      "imageUrl": "emma-rodriguez.jpg"
+    },
+    {
+      "id": "5",
+      "name": "David Kim",
+      "email": "david.kim@courseportal.com",
+      "expertise": [
+        "UI/UX Design",
+        "Figma",
+        "Adobe XD",
+        "User Research"
+      ],
+      "bio": "Award-winning UX designer with a passion for creating intuitive user experiences. 8 years in design industry.",
+      "rating": 4.8,
+      "imageUrl": "david-kim.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Lisa Thompson",
+      "email": "lisa.thompson@courseportal.com",
+      "expertise": [
+        "Cybersecurity",
+        "Ethical Hacking",
+        "Network Security"
+      ],
+      "bio": "Certified ethical hacker and security consultant. Helps organizations protect their digital assets.",
+      "rating": 4.7,
+      "imageUrl": "lisa-thompson.jpg"
+    },
+    {
+      "id": "7",
+      "name": "Robert Taylor",
+      "email": "robert.taylor@courseportal.com",
+      "expertise": [
+        "Blockchain",
+        "Ethereum",
+        "Solidity",
+        "Smart Contracts"
+      ],
+      "bio": "Blockchain architect with experience in DeFi and NFT projects. Early adopter of Web3 technologies.",
+      "rating": 4.5,
+      "imageUrl": "robert-taylor.jpg"
+    },
+    {
+      "id": "8",
+      "name": "Jennifer Lee",
+      "email": "jennifer.lee@courseportal.com",
+      "expertise": [
+        "SQL",
+        "Database Design",
+        "PostgreSQL",
+        "MySQL"
+      ],
+      "bio": "Database administrator and architect with 12 years of experience optimizing enterprise databases.",
+      "rating": 4.8,
+      "imageUrl": "jennifer-lee.jpg"
+    },
+    {
+      "id": "9",
+      "name": "James Wilson",
+      "email": "james.wilson@courseportal.com",
+      "expertise": [
+        "Java",
+        "Spring",
+        "Microservices",
+        "Architecture"
+      ],
+      "bio": "Enterprise architect specializing in scalable Java applications. Former lead architect at major tech companies.",
+      "rating": 4.6,
+      "imageUrl": "james-wilson.jpg"
+    },
+    {
+      "id": "10",
+      "name": "Amanda Garcia",
+      "email": "amanda.garcia@courseportal.com",
+      "expertise": [
+        "Digital Marketing",
+        "SEO",
+        "Content Strategy",
+        "Analytics"
+      ],
+      "bio": "Digital marketing strategist who has helped 100+ businesses grow their online presence.",
+      "rating": 4.7,
+      "imageUrl": "amanda-garcia.jpg"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "033d",
+      "studentId": 1,
+      "courseId": 1,
+      "studentName": "NAVEEN TIJO 2463039",
+      "studentEmail": "student@example.com",
+      "studentPhone": "6516565651",
+      "enrollmentDate": "2026-02-13T08:27:55.718Z",
+      "status": "active",
+      "progress": 0
+    }
+  ]
+}

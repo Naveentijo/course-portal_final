@@ -1,0 +1,147 @@
+.course-list-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    color: #3f51b5;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.filters-section {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-field {
+    flex: 1;
+    min-width: 200px;
+}
+
+.clear-btn {
+    height: 56px;
+}
+
+.course-count {
+    margin-bottom: 16px;
+    color: #666;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.course-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.course-description {
+    margin: 16px 0;
+    color: #555;
+    min-height: 60px;
+}
+
+.course-info {
+    display: flex;
+    gap: 16px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.info-item mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.start-date {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+mat-chip.beginner {
+    background-color: #4caf50 !important;
+    color: white !important;
+}
+
+mat-chip.intermediate {
+    background-color: #ff9800 !important;
+    color: white !important;
+}
+
+mat-chip.advanced {
+    background-color: #f44336 !important;
+    color: white !important;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 64px 24px;
+    color: #999;
+}
+
+.empty-state mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+}
+
+mat-paginator {
+    margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-section {
+        flex-direction: column;
+    }
+
+    .filter-field {
+        width: 100%;
+    }
+}

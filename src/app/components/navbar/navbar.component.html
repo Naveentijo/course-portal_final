@@ -1,0 +1,46 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <mat-icon>school</mat-icon>
+      <span class="brand-text" routerLink="/">Course Portal</span>
+    </div>
+
+    <nav class="navbar-links">
+      <a mat-button routerLink="/courses" routerLinkActive="active-link">
+        <mat-icon>list</mat-icon>
+        Courses
+      </a>
+      
+      <a mat-button routerLink="/my-courses" routerLinkActive="active-link" *ngIf="isAuthenticated$ | async">
+        <mat-icon>book</mat-icon>
+        My Courses
+      </a>
+    </nav>
+
+    <div class="navbar-actions">
+      <ng-container *ngIf="isAuthenticated$ | async; else loginButton">
+        <button mat-button [matMenuTriggerFor]="userMenu">
+          <mat-icon>account_circle</mat-icon>
+          <span>{{ userEmail || 'Student' }}</span>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item routerLink="/my-courses">
+            <mat-icon>book</mat-icon>
+            <span>My Courses</span>
+          </button>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      </ng-container>
+      
+      <ng-template #loginButton>
+        <button mat-raised-button color="accent" (click)="login()">
+          <mat-icon>login</mat-icon>
+          Login
+        </button>
+      </ng-template>
+    </div>
+  </div>
+</mat-toolbar>

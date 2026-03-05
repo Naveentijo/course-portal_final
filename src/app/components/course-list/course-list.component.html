@@ -1,0 +1,101 @@
+<div class="course-list-container">
+  <div class="header">
+    <h1>Available Courses</h1>
+    <p class="subtitle">Explore our comprehensive catalog of courses</p>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Search Courses</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()"
+        placeholder="Search by title or description">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+        <mat-option value="">All Categories</mat-option>
+        <mat-option *ngFor="let category of categories" [value]="category">{{ category }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Level</mat-label>
+      <mat-select [(ngModel)]="selectedLevel" (ngModelChange)="applyFilters()">
+        <mat-option value="">All Levels</mat-option>
+        <mat-option value="Beginner">Beginner</mat-option>
+        <mat-option value="Intermediate">Intermediate</mat-option>
+        <mat-option value="Advanced">Advanced</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="warn" (click)="clearFilters()" class="clear-btn">
+      <mat-icon>clear</mat-icon>
+      Clear Filters
+    </button>
+  </div>
+
+  <!-- Course Count -->
+  <div class="course-count">
+    <p>Showing {{ paginatedCourses.length }} of {{ totalCourses }} courses</p>
+  </div>
+
+  <!-- Courses Grid -->
+  <div class="courses-grid">
+    <mat-card *ngFor="let course of paginatedCourses" class="course-card" [appFeaturedCourse]="course.featured">
+      <mat-card-header>
+        <mat-card-title>{{ course.title }}</mat-card-title>
+        <mat-card-subtitle>{{ course.category }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="course-description">{{ course.description }}</p>
+
+        <div class="course-info">
+          <div class="info-item">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ course.duration }} weeks</span>
+          </div>
+          <div class="info-item">
+            <mat-icon>attach_money</mat-icon>
+            <span>{{ course.fee | currency }}</span>
+          </div>
+          <div class="info-item">
+            <mat-icon>person</mat-icon>
+            <span>{{ course.enrollmentCount }} enrolled</span>
+          </div>
+        </div>
+
+        <div class="course-meta">
+          <mat-chip-set>
+            <mat-chip
+              [ngClass]="{'beginner': course.level === 'Beginner', 'intermediate': course.level === 'Intermediate', 'advanced': course.level === 'Advanced'}">
+              {{ course.level }}
+            </mat-chip>
+          </mat-chip-set>
+          <span class="start-date">Starts: {{ course.startDate | date:'shortDate' }}</span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" [routerLink]="['/course', course.id]">
+          View Details
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="paginatedCourses.length === 0" class="empty-state">
+    <mat-icon>search_off</mat-icon>
+    <h2>No courses found</h2>
+    <p>Try adjusting your filters or search term</p>
+  </div>
+
+  <!-- Pagination -->
+  <mat-paginator *ngIf="totalCourses > 0" [length]="totalCourses" [pageSize]="pageSize" [pageSizeOptions]="[6, 12, 24]"
+    (page)="onPageChange($event)" showFirstLastButtons>
+  </mat-paginator>
+</div>

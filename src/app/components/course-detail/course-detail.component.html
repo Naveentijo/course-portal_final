@@ -1,0 +1,171 @@
+<div class="course-detail-container" *ngIf="!loading">
+    <button mat-raised-button (click)="goBack()" class="back-btn">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Courses
+    </button>
+
+    <div class="course-header" *ngIf="course">
+        <div class="header-content">
+            <h1>{{ course.title }}</h1>
+            <p class="course-description">{{ course.description }}</p>
+
+            <div class="course-badges">
+                <mat-chip-set>
+                    <mat-chip class="category-chip">{{ course.category }}</mat-chip>
+                    <mat-chip
+                        [ngClass]="{'level-beginner': course.level === 'Beginner', 'level-intermediate': course.level === 'Intermediate', 'level-advanced': course.level === 'Advanced'}">
+                        {{ course.level }}
+                    </mat-chip>
+                    <mat-chip *ngIf="course.featured" class="featured-chip">Featured</mat-chip>
+                </mat-chip-set>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="price-card">
+                <span class="price-label">Course Fee</span>
+                <span class="price">{{ course.fee | currency }}</span>
+            </div>
+
+            <button mat-raised-button color="primary" *ngIf="!isEnrolled" (click)="enrollNow()"
+                [disabled]="course.enrollmentCount >= course.maxStudents" class="enroll-btn">
+                <mat-icon>person_add</mat-icon>
+                Enroll Now
+            </button>
+
+            <button mat-raised-button color="accent" *ngIf="isEnrolled" routerLink="/my-courses" class="enrolled-btn">
+                <mat-icon>check_circle</mat-icon>
+                Already Enrolled
+            </button>
+        </div>
+    </div>
+
+    <div class="course-content" *ngIf="course">
+        <div class="main-content">
+            <!-- Course Info Card -->
+            <mat-card class="info-card">
+                <mat-card-header>
+                    <mat-card-title>Course Information</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <mat-icon>schedule</mat-icon>
+                            <div>
+                                <strong>Duration</strong>
+                                <span>{{ course.duration }} weeks</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <mat-icon>event</mat-icon>
+                            <div>
+                                <strong>Start Date</strong>
+                                <span>{{ course.startDate | date:'longDate' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <mat-icon>people</mat-icon>
+                            <div>
+                                <strong>Enrollment</strong>
+                                <span>{{ course.enrollmentCount }} / {{ course.maxStudents }} students</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <mat-icon>signal_cellular_alt</mat-icon>
+                            <div>
+                                <strong>Level</strong>
+                                <span>{{ course.level }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="enrollment-progress">
+                        <span class="progress-label">Available Seats</span>
+                        <mat-progress-bar mode="determinate"
+                            [value]="(course.enrollmentCount / course.maxStudents) * 100">
+                        </mat-progress-bar>
+                        <span class="progress-text">{{ course.maxStudents - course.enrollmentCount }} seats
+                            remaining</span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Course Modules -->
+            <mat-card class="modules-card" *ngIf="course.modules && course.modules.length > 0">
+                <mat-card-header>
+                    <mat-card-title>Course Syllabus</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="module-list">
+                        <div *ngFor="let module of course.modules; let i = index" class="module-item">
+                            <div class="module-header">
+                                <span class="module-number">Module {{ i + 1 }}</span>
+                                <span class="module-duration">
+                                    <mat-icon>schedule</mat-icon>
+                                    {{ module.duration }}h
+                                </span>
+                            </div>
+                            <h3>{{ module.title }}</h3>
+                            <p>{{ module.description }}</p>
+                            <div class="module-topics">
+                                <mat-chip-set>
+                                    <mat-chip *ngFor="let topic of module.topics">{{ topic }}</mat-chip>
+                                </mat-chip-set>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Instructor Card -->
+            <mat-card class="instructor-card" *ngIf="instructor">
+                <mat-card-header>
+                    <mat-card-title>Instructor</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="instructor-info">
+                        <div class="instructor-avatar">
+                            <mat-icon>account_circle</mat-icon>
+                        </div>
+                        <h3>{{ instructor.name }}</h3>
+                        <div class="rating">
+                            <mat-icon>star</mat-icon>
+                            <span>{{ instructor.rating }} / 5.0</span>
+                        </div>
+                        <p class="bio">{{ instructor.bio }}</p>
+
+                        <div class="expertise">
+                            <strong>Expertise:</strong>
+                            <mat-chip-set>
+                                <mat-chip *ngFor="let skill of instructor.expertise">{{ skill }}</mat-chip>
+                            </mat-chip-set>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Tags -->
+            <mat-card class="tags-card" *ngIf="course.tags && course.tags.length > 0">
+                <mat-card-header>
+                    <mat-card-title>Tags</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <mat-chip-set>
+                        <mat-chip *ngFor="let tag of course.tags">{{ tag }}</mat-chip>
+                    </mat-chip-set>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    <p>Loading course details...</p>
+</div>
